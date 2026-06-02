@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<!-- saved from url=(0139)file:///C:/Users/Petr/OneDrive%20-%20SO%C5%A0%20a%20SOU%20Hustope%C4%8De/%C5%A0kola%202025_2026/vyuka/ES2%20opakovani/ESML2_kviz_blok1.html -->
+<html lang="cs"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESML2 – Kvíz: Chyby měření &amp; vlastnosti přístrojů</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --border: #2a2e3e;
+    --accent: #f5a623;
+    --accent2: #4ecdc4;
+    --correct: #2ecc71;
+    --wrong: #e74c3c;
+    --text: #e8eaf0;
+    --muted: #7a7f96;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 17px;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .header-icon {
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  header h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .score-badge {
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-top: -28px;
+    margin-bottom: 24px;
+  }
+  .score-badge span { color: var(--accent); font-weight: 600; }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 28px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .question-card.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-number {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .q-note {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    padding: 13px 18px;
+    text-align: left;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #1e2130;
+    transform: translateX(4px);
+  }
+  .option-btn.correct {
+    border-color: var(--correct);
+    background: rgba(46,204,113,0.12);
+    color: #a8ffcd;
+  }
+  .option-btn.wrong {
+    border-color: var(--wrong);
+    background: rgba(231,76,60,0.12);
+    color: #ffb3ad;
+  }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: rgba(46,204,113,0.1); border-left: 3px solid var(--correct); }
+  .feedback.wrong-fb { background: rgba(231,76,60,0.1); border-left: 3px solid var(--wrong); }
+  .feedback strong { display: block; margin-bottom: 4px; }
+
+  .next-btn {
+    margin-top: 22px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #111;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px 28px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    display: none;
+  }
+  .next-btn.show { display: inline-block; }
+  .next-btn:hover { background: #ffba45; transform: translateY(-1px); }
+
+  /* Result screen */
+  #result-screen {
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+  }
+  #result-screen.show { display: block; }
+
+  .result-emoji { font-size: 72px; margin-bottom: 16px; }
+
+  .result-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .result-score {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .result-score span { color: var(--text); font-weight: 600; font-size: 1.5rem; }
+
+  .result-bar-wrap {
+    max-width: 360px;
+    margin: 0 auto 32px;
+    background: var(--border);
+    border-radius: 20px;
+    height: 20px;
+    overflow: hidden;
+  }
+  .result-bar {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width 1s ease 0.3s;
+    width: 0%;
+  }
+
+  .result-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+    margin-bottom: 28px;
+  }
+  .result-summary h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .summary-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .summary-q { color: var(--muted); }
+  .summary-q strong { color: var(--text); display: block; }
+
+  .restart-btn {
+    background: transparent;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    color: var(--accent);
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px 32px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .restart-btn:hover { background: var(--accent); color: #111; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">⚡</div>
+  <div>
+    <h1>Kvíz – Blok 1</h1>
+    <p>Chyby měření &amp; vlastnosti měřicích přístrojů · ESML2 · Elektrikář silnoproud</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width: 0%;"></div></div>
+  <div class="score-badge">Správně: <span id="scoreDisplay">0</span> / <span id="totalDisplay">12</span></div>
+
+  <div id="quiz-area">
+
+    <!-- Q1 -->
+    <div class="question-card active" data-q="0">
+      <div class="q-number">Otázka 1 / 12</div>
+      <div class="q-text">Obvodem teče proud 52 mA. Ampérmetrem naměříme 53,6 mA. Jaká je <strong>absolutní chyba</strong> měření?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">0,5 mA</button>
+        <button class="option-btn" data-correct="true">1,6 mA</button>
+        <button class="option-btn" data-correct="false">3,07 %</button>
+        <button class="option-btn" data-correct="false">–1,6 mA</button>
+      </div>
+      <div class="feedback">
+        <strong></strong>
+        <span></span>
+      </div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" data-q="1">
+      <div class="q-number">Otázka 2 / 12</div>
+      <div class="q-text">Absolutní chyba z předchozího příkladu (1,6 mA při skutečné hodnotě 52 mA) – jaká je <strong>relativní chyba</strong>?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">1,6 %</button>
+        <button class="option-btn" data-correct="false">0,3 %</button>
+        <button class="option-btn" data-correct="true">3,07 %</button>
+        <button class="option-btn" data-correct="false">30,7 %</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" data-q="2">
+      <div class="q-number">Otázka 3 / 12</div>
+      <div class="q-text">Elektrikář měří délku kabelu a vychýlí se o 7 cm. Kolega měří vzdálenost Praha–Paříž a vychýlí se taky o 7 cm. Proč je chyba elektrikáře <strong>větší problém</strong>?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">Kabel je blíž než Paříž</button>
+        <button class="option-btn" data-correct="true">Absolutní chyba je stejná, ale relativní chyba elektrikáře je mnohem větší</button>
+        <button class="option-btn" data-correct="false">Elektrikář používá horší přístroj</button>
+        <button class="option-btn" data-correct="false">Žádný problém není, 7 cm je 7 cm</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" data-q="3">
+      <div class="q-number">Otázka 4 / 12</div>
+      <div class="q-text">Jak se dělí chyby podle <strong>výskytu</strong>? Vyber správnou kombinaci.</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">Velké, střední, malé</button>
+        <button class="option-btn" data-correct="true">Soustavné, nahodilé, omyly</button>
+        <button class="option-btn" data-correct="false">Chyby přístroje, chyby obsluhy, chyby metody</button>
+        <button class="option-btn" data-correct="false">Absolutní, relativní, procentuální</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card" data-q="4">
+      <div class="q-number">Otázka 5 / 12</div>
+      <div class="q-text">Kamarád říká: „Můj přístroj sice vždycky ukazuje o 5 % víc, ale aspoň pořád stejně." O jaký typ chyby jde?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">Nahodilá chyba</button>
+        <button class="option-btn" data-correct="true">Soustavná chyba</button>
+        <button class="option-btn" data-correct="false">Omyl</button>
+        <button class="option-btn" data-correct="false">Chyba rušivými vlivy</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card" data-q="5">
+      <div class="q-number">Otázka 6 / 12</div>
+      <div class="q-text">Měříš v dílně a vedle tě pracuje svářečka. Ukazatel přístroje se chvěje. Jde o rušivý vliv:</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">Teplotní</button>
+        <button class="option-btn" data-correct="false">Termoelektrický</button>
+        <button class="option-btn" data-correct="true">Mechanický (otřesy)</button>
+        <button class="option-btn" data-correct="false">Vnější magnetické pole</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card" data-q="6">
+      <div class="q-number">Otázka 7 / 12</div>
+      <div class="q-text">Přístroj má rozsah 0–100 A a stupnici 50 dílků. Jaká je <strong>konstanta přístroje</strong>?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">50 dílků/A</button>
+        <button class="option-btn" data-correct="true">2 A/dílek</button>
+        <button class="option-btn" data-correct="false">0,5 A/dílek</button>
+        <button class="option-btn" data-correct="false">100 A/dílek</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card" data-q="7">
+      <div class="q-number">Otázka 8 / 12</div>
+      <div class="q-text">Třída přesnosti 1,5 u přístroje s rozsahem 200 V znamená, že maximální chyba přístroje je:</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">1,5 V</button>
+        <button class="option-btn" data-correct="true">3 V</button>
+        <button class="option-btn" data-correct="false">0,15 V</button>
+        <button class="option-btn" data-correct="false">15 V</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card" data-q="8">
+      <div class="q-number">Otázka 9 / 12</div>
+      <div class="q-text">Jaká je řada tříd přesnosti? Která hodnota označuje <strong>nejpřesnější</strong> přístroj?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">5 (čím větší, tím přesnější)</button>
+        <button class="option-btn" data-correct="true">0,05 (čím menší, tím přesnější)</button>
+        <button class="option-btn" data-correct="false">1,5 (to je zlatý střed)</button>
+        <button class="option-btn" data-correct="false">Záleží na výrobci</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card" data-q="9">
+      <div class="q-number">Otázka 10 / 12</div>
+      <div class="q-text">Na číselníku přístroje vidíš číslo <strong>1,5</strong> napsané normálně (bez kroužku ani podtržení). Co to znamená?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">Třída přesnosti vyjádřená ze skutečné hodnoty</button>
+        <button class="option-btn" data-correct="false">Třída přesnosti vyjádřená z délky stupnice</button>
+        <button class="option-btn" data-correct="true">Třída přesnosti vyjádřená z největší hodnoty měřicího rozsahu</button>
+        <button class="option-btn" data-correct="false">Číslo výrobní série</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-card" data-q="10">
+      <div class="q-number">Otázka 11 / 12</div>
+      <div class="q-text">Proč se ručka analogového přístroje po vychýlení pomalu uklidňuje (netlumená by kmitala donekonečna)? Jak se jmenuje tento mechanismus?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">Kalibrace</button>
+        <button class="option-btn" data-correct="false">Aretace</button>
+        <button class="option-btn" data-correct="true">Tlumení</button>
+        <button class="option-btn" data-correct="false">Kompenzace</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Další otázka →</button>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-card" data-q="11">
+      <div class="q-number">Otázka 12 / 12</div>
+      <div class="q-text">Voltmetr má vnitřní odpor 5 kΩ/V a rozsah 600 V. Jaká je jeho vlastní spotřeba?</div>
+      <div class="options">
+        <button class="option-btn" data-correct="false">5 W</button>
+        <button class="option-btn" data-correct="true">12 W</button>
+        <button class="option-btn" data-correct="false">600 W</button>
+        <button class="option-btn" data-correct="false">0,12 W</button>
+      </div>
+      <div class="feedback"><strong></strong><span></span></div>
+      <button class="next-btn">Zobrazit výsledek →</button>
+    </div>
+
+  </div><!-- quiz-area -->
+
+  <!-- Result -->
+  <div id="result-screen">
+    <div class="result-emoji" id="resultEmoji"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-score">Správně jsi odpověděl(a) na <span id="finalScore"></span> z 12 otázek</div>
+    <div class="result-bar-wrap"><div class="result-bar" id="resultBar"></div></div>
+    <div class="result-summary" id="resultSummary"></div>
+    <button class="restart-btn" onclick="restartQuiz()">↺ Zkusit znovu</button>
+  </div>
+</div>
+
+<script>
+const feedbacks = [
+  // Q1 – absolutní chyba
+  {
+    correct: "✅ Přesně! Absolutní chyba = naměřená − skutečná = 53,6 − 52,0 = 1,6 mA. Jednoduché odečítání. 😎",
+    wrong: "❌ Absolutní chyba se počítá jako: Δa = N − S = naměřená − skutečná = 53,6 − 52,0 = 1,6 mA. Znaménko záleží, ale velikost je 1,6 mA."
+  },
+  // Q2 – relativní chyba
+  {
+    correct: "✅ Správně! δ = (Δa / S) × 100 = (1,6 / 52) × 100 = 3,07 %. Relativní chyba ti říká, jak moc to vadí.",
+    wrong: "❌ Relativní chyba δ = (Δa / S) × 100 = (1,6 / 52) × 100 ≈ 3,07 %. Absolutní chybu vydělíme skutečnou hodnotou a vynásobíme 100."
+  },
+  // Q3 – proč záleží na relativní chybě
+  {
+    correct: "✅ Přesně takhle to funguje! Proto je relativní chyba užitečnější – říká nám 'jak moc' jsme vedle, ne jen 'o kolik'.",
+    wrong: "❌ Absolutní chyba je stejná (7 cm), ale u krátkého kabelu je to velké procento, zatímco u trasy Praha–Paříž je to zanedbatelné. Proto používáme relativní chybu!"
+  },
+  // Q4 – dělení chyb
+  {
+    correct: "✅ Výborně! Soustavné (vždy stejným směrem), nahodilé (různě tam a zpět) a omyly (třeba špatné přečtení).",
+    wrong: "❌ Chyby se podle výskytu dělí na: soustavné, nahodilé a omyly. Dělení podle vzniku (přístroj, obsluha, metoda…) je jiná kategorie!"
+  },
+  // Q5 – soustavná chyba
+  {
+    correct: "✅ Přesně! Soustavná chyba – přístroj se mýlí pořád stejně, stejným směrem. Dá se na ni kompenzovat, na rozdíl od nahodilé.",
+    wrong: "❌ Jde o soustavnou chybu – přístroj se mýlí vždy stejně (o 5 % víc). Nahodilá by byla různá při každém měření."
+  },
+  // Q6 – rušivý vliv otřesy
+  {
+    correct: "✅ Správně! Otřesy = mechanický rušivý vliv. Opatření: otřesuvzdorné přístroje nebo umístění na stabilní podložku.",
+    wrong: "❌ Svářečka způsobuje otřesy → mechanický rušivý vliv. Teplotní vliv by byl třeba od horké trouby vedle přístroje."
+  },
+  // Q7 – konstanta přístroje
+  {
+    correct: "✅ Správně! K = M / αM = 100 A / 50 dílků = 2 A/dílek. Konstanta říká, kolik fyzikální veličiny připadá na jeden dílek.",
+    wrong: "❌ Konstanta = maximální rozsah / maximální výchylka = 100 A / 50 dílků = 2 A/dílek. (Citlivost je převrácená hodnota: 0,5 dílek/A)"
+  },
+  // Q8 – třída přesnosti 1,5
+  {
+    correct: "✅ Správně! 1,5 % z 200 V = 3 V. Třída přesnosti vyjadřuje max. relativní chybu z celého rozsahu – proto záleží, na jakém rozsahu měříš!",
+    wrong: "❌ Třída přesnosti 1,5 % × rozsah 200 V = 1,5/100 × 200 = 3 V maximální absolutní chyba přístroje."
+  },
+  // Q9 – řada tříd přesnosti
+  {
+    correct: "✅ Přesně! Čím menší číslo, tím přesnější přístroj. Řada: 0,05 – 0,1 – 0,2 – 0,5 – 1 – 1,5 – 2,5 – 5.",
+    wrong: "❌ Platí: čím menší číslo třídy přesnosti, tím přesnější přístroj. Třída 0,05 je nejlepší, třída 5 je nejhorší (laboratorní vs. průmyslové přístroje)."
+  },
+  // Q10 – značení třídy přesnosti
+  {
+    correct: "✅ Správně! Číslo bez úpravy = z rozsahu. V kroužku (1,5) = ze skutečné hodnoty. Podtržené = z délky stupnice.",
+    wrong: "❌ Samotné číslo 1,5 = třída z největší hodnoty rozsahu. Pokud je v kroužku ➔ ze skutečné hodnoty. Podtržené ➔ z délky stupnice."
+  },
+  // Q11 – tlumení
+  {
+    correct: "✅ Správně! Tlumení zastaví kmitání ručky. Druhy: magnetické (vířivé proudy), vzduchové (křidélko v komůrce), kapalinové.",
+    wrong: "❌ Správná odpověď je tlumení. Aretace je znehybnění pro transport, kalibrace je nastavení přesnosti, kompenzace ruší systematické chyby."
+  },
+  // Q12 – vlastní spotřeba
+  {
+    correct: "✅ Přesně! R = 5 kΩ/V × 600 V = 3 000 000 Ω = 3 MΩ. P = U² / R = 600² / 3 000 000 = 12 W. Voltmetr taky 'jí'! 😄",
+    wrong: "❌ Nejdřív spočítáme odpor: R = 5 000 Ω/V × 600 V = 3 MΩ. Pak výkon: P = U²/R = 360 000 / 3 000 000 = 12 W."
+  }
+];
+
+const questions = document.querySelectorAll('.question-card');
+const progressBar = document.getElementById('progressBar');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const totalDisplay = document.getElementById('totalDisplay');
+totalDisplay.textContent = questions.length;
+
+let current = 0;
+let score = 0;
+let answered = new Array(questions.length).fill(null); // true/false/null
+
+function updateProgress() {
+  progressBar.style.width = ((current / questions.length) * 100) + '%';
+}
+
+questions.forEach((card, qi) => {
+  const opts = card.querySelectorAll('.option-btn');
+  const fb = card.querySelector('.feedback');
+  const nxt = card.querySelector('.next-btn');
+
+  opts.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (answered[qi] !== null) return;
+      const isCorrect = btn.dataset.correct === 'true';
+      answered[qi] = isCorrect;
+
+      opts.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === 'true') b.classList.add('correct');
+      });
+      if (!isCorrect) btn.classList.add('wrong');
+
+      fb.classList.add('show', isCorrect ? 'correct-fb' : 'wrong-fb');
+      fb.querySelector('strong').textContent = isCorrect ? 'Správně! ✅' : 'Bohužel ne ❌';
+      fb.querySelector('span').textContent = feedbacks[qi][isCorrect ? 'correct' : 'wrong'].replace(/^[✅❌]\s*/, '');
+
+      if (isCorrect) { score++; scoreDisplay.textContent = score; }
+      nxt.classList.add('show');
+    });
+  });
+
+  nxt.addEventListener('click', () => {
+    if (current < questions.length - 1) {
+      card.classList.remove('active');
+      current++;
+      questions[current].classList.add('active');
+      updateProgress();
+    } else {
+      showResult();
+    }
+  });
+});
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  const rs = document.getElementById('result-screen');
+  rs.classList.add('show');
+  progressBar.style.width = '100%';
+
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById('finalScore').textContent = score;
+
+  const emoji = pct >= 83 ? '🏆' : pct >= 58 ? '👍' : '😅';
+  const title = pct >= 83 ? 'Elektrikář na úrovni!' : pct >= 58 ? 'Slušný základ!' : 'Čtveráku, honem do skript!';
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+
+  setTimeout(() => {
+    document.getElementById('resultBar').style.width = pct + '%';
+  }, 100);
+
+  const summary = document.getElementById('resultSummary');
+  const qTexts = Array.from(questions).map(q => q.querySelector('.q-text').textContent.trim().substring(0, 70) + '…');
+  let html = '<h3>Přehled odpovědí</h3>';
+  answered.forEach((a, i) => {
+    const icon = a === true ? '✅' : a === false ? '❌' : '⬜';
+    html += `<div class="summary-row"><span class="summary-icon">${icon}</span><div class="summary-q"><strong>Otázka ${i+1}</strong>${qTexts[i]}</div></div>`;
+  });
+  summary.innerHTML = html;
+}
+
+function restartQuiz() {
+  score = 0; current = 0;
+  answered.fill(null);
+  scoreDisplay.textContent = 0;
+  progressBar.style.width = '0%';
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('result-screen').classList.remove('show');
+  questions.forEach(card => {
+    card.classList.remove('active');
+    card.querySelectorAll('.option-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct','wrong');
+    });
+    card.querySelector('.feedback').classList.remove('show','correct-fb','wrong-fb');
+    card.querySelector('.next-btn').classList.remove('show');
+  });
+  questions[0].classList.add('active');
+}
+
+updateProgress();
+</script>
+
+
+</body></html>
